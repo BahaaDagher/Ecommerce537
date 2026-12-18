@@ -136,17 +136,19 @@
     </div>
     <nav aria-label="Page navigation example" >
         <ul class="pagination flex justify-content-center align-content-center">
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Previous">
+            <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" href="/Home/Index?Page=@(ViewBag.CurrentPage - 1)">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
             @for (var i = 1; i <= @ViewBag.TotalPages; i++)
             {   
-                <li class="page-item"><a class="page-link" href="/Home/Index?page=@i">@i</a></li>  
+                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")"> 
+                   <a class="page-link" href="/Home/Index?page=@i">@i</a>
+                </li>  
             }
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Next">
+            <li class="page-item  @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                <a class="page-link" href="/Home/Index?Page=@(ViewBag.CurrentPage + 1)">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>
