@@ -15,7 +15,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211155113_seed_products";
+    public override string LastMigrationId => "20261218162646_add_logo_to_brand_table";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -35,6 +35,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
                 b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Logo")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
